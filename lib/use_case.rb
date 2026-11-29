@@ -10,16 +10,23 @@ end
 
 
 class UseCase
-  def initialize(clipboard:, explainer:, tts:)
+  def initialize(clipboard:, explainer:, tts:, keyboard:)
     @clipboard = clipboard
     @explainer = explainer
     @tts       = tts
+    @keyboard  = keyboard
   end
 
   def run
   last = nil
 
     loop do
+
+      if @keyboard.read == :repeat      # NUEVO: espera 0.3 s y marca el ritmo del ciclo
+        @tts.replay
+        next
+      end
+
       text=@clipboard.read
       next if text.nil? || text == last
       last = text
@@ -34,11 +41,9 @@ class UseCase
       puts wrap_text_indent(explanation,80,4).cyan
       @tts.speak(explanation)
 
-
-     # system("paplay", @tts)
-
+      nuevotexto=@keyboard.read
+       puts "#{nuevotexto}"
       sleep 3
-
 
       puts "\n\n"
       puts wrap_text_indent(":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", 80,4).center(80).gray

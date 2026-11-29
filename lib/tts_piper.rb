@@ -1,7 +1,10 @@
 class TTSPiper
 PIPER_MODEL = '/opt/piper/models/en_US-ryan-high.onnx'
+#WAV = '/tmp/speech2.wav'
+WAV = 'speech.wav'
 
-def speak(text, wav: 'speech2.wav', model: PIPER_MODEL)
+#def speak(text, wav: 'speech2.wav', model: PIPER_MODEL)
+def speak(text, wav: WAV, model: PIPER_MODEL)
   # [1] Crear los conductores (cada uno con dos extremos)
   text_r, text_w = IO.pipe   # Ruby escribe texto -> piper lee
   raw_r,  raw_w  = IO.pipe   # piper escribe audio -> Ruby lee
@@ -40,6 +43,8 @@ ensure
   end
 end
 
-
+def replay(wav: WAV)
+  return warn('No hay audio para repetir') unless File.exist?(wav)
+  system('paplay', wav)
 end
-
+end

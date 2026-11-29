@@ -1,2 +1,4 @@
 temp/
 bugs_reports.md
+*.bak
+speech*.wav

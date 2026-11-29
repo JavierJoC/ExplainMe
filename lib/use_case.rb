@@ -41,12 +41,11 @@ class UseCase
       puts wrap_text_indent(explanation,80,4).cyan
       @tts.speak(explanation)
 
-      nuevotexto=@keyboard.read
-       puts "#{nuevotexto}"
+      #puts wrap_text_indent("Pulse CTL+R para repetir el audio",80,4).center(80).gray.bold
       sleep 3
 
       puts "\n\n"
-      puts wrap_text_indent(":::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::", 80,4).center(80).gray
+      puts wrap_text_indent(":::::::::::::::::Pulse CTL+R para repetir el audio::::::::::::::::::::::::::", 80,4).center(80).gray
       puts "\n\n\n"
 
     end
